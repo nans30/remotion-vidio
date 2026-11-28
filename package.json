@@ -1,0 +1,25 @@
+{
+  "name": "claude-animated-shorts",
+  "version": "1.0.0",
+  "description": "The free Claude skill from the video **\"How to Make Viral Animated Shorts Using Claude (Full Workflow)\"**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mromidev/claude-animated-shorts.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mromidev/claude-animated-shorts/issues"
+  },
+  "homepage": "https://github.com/mromidev/claude-animated-shorts#readme",
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "puppeteer-core": "^25.19.0"
+  }
+}
