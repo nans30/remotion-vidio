@@ -52,6 +52,9 @@ try {
   // 1. Render complete Voiceover + Horror SFX mix offline via OfflineAudioContext
   console.log("Merender audio voiceover + SFX horor...");
   const wavBase64 = await page.evaluate(async (dur) => {
+    if (typeof window.__renderOfflineAudio === "function") {
+      return await window.__renderOfflineAudio(dur);
+    }
     const sr = 44100;
     const len = Math.ceil(dur * sr);
     const oac = new OfflineAudioContext(2, len, sr);
