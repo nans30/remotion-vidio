@@ -1,0 +1,2 @@
+Taruh rekaman sampel suara horor 8-10 detik (mono, 44.1 kHz, 16-bit WAV) di folder ini dengan nama:
+ref_horor.wav

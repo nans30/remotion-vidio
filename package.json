@@ -4,7 +4,9 @@
   "description": "The free Claude skill from the video **\"How to Make Viral Animated Shorts Using Claude (Full Workflow)\"**.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "studio": "remotion studio src/index.ts",
+    "render:baby-monitor": "remotion render src/index.ts BabyMonitorShort \"D:/vid gawean/baby-monitor.mp4\" --codec h264 --crf 18",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -19,7 +21,19 @@
   },
   "homepage": "https://github.com/mromidev/claude-animated-shorts#readme",
   "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.242",
+    "@remotion/three": "^4.0.242",
     "ffmpeg-static": "^5.3.0",
-    "puppeteer-core": "^25.19.0"
+    "puppeteer-core": "^25.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.3"
   }
 }
