@@ -66,7 +66,8 @@ export type Expr =
   | "abuSmirk"
   | "abuCold"
   | "doppel"
-  | "paleHorror";
+  | "paleHorror"
+  | "babyHorror";
 
 const W = 2048;
 const H = Math.round((W * profile.L) / (2 * Math.PI * HEAD.r));
@@ -453,6 +454,55 @@ export const faceMaterial = (skin: string, expr: Expr) => {
       g.moveTo(cx - u(0.22), cy + u(0.16));
       g.quadraticCurveTo(cx, cy + u(0.26), cx + u(0.22), cy + u(0.16));
       g.stroke();
+      break;
+    case "babyHorror":
+      // Ultra-creepy ghost face: sunken corpse-grey skin, heavy dark eye bags, oversized hollow sockets with tiny piercing white pupils, ear-to-ear torn grin with faint teeth
+      g.fillStyle = "#9aa5b0";
+      g.fillRect(0, 0, W, H);
+      {
+        const grad = g.createLinearGradient(0, cy - u(0.52), 0, cy + u(0.45));
+        grad.addColorStop(0, "rgba(2, 4, 9, 0.92)");
+        grad.addColorStop(0.45, "rgba(4, 7, 14, 0.32)");
+        grad.addColorStop(1, "rgba(2, 4, 9, 0.85)");
+        g.fillStyle = grad;
+        g.fillRect(cx - u(0.65), cy - u(0.52), u(1.3), u(1.0));
+      }
+      // Hollow cheek shadows
+      oval(-0.34, 0.08, 0.11, 0.17, "rgba(5, 8, 15, 0.42)");
+      oval(0.34, 0.08, 0.11, 0.17, "rgba(5, 8, 15, 0.42)");
+      for (const s of [-1, 1]) {
+        // Dark bruised under-eye shadow
+        oval(s * ex, ey + 0.03, 0.135, 0.145, "rgba(4, 6, 12, 0.65)");
+        // Pitch-black deep eye socket (slightly asymmetric for uncanny dread)
+        oval(s * ex, ey, 0.105, s === -1 ? 0.125 : 0.115, "#020306");
+        // Tiny piercing cold white pinpoint staring straight into your soul
+        oval(s * ex, ey - 0.01, 0.015, 0.015, "#f0fbff");
+      }
+      // Ear-to-ear unnaturally wide dark grin
+      g.fillStyle = "#030407";
+      g.beginPath();
+      g.moveTo(cx - u(0.33), cy + u(0.08));
+      g.quadraticCurveTo(cx, cy + u(0.42), cx + u(0.33), cy + u(0.08));
+      g.quadraticCurveTo(cx, cy + u(0.19), cx - u(0.33), cy + u(0.08));
+      g.closePath();
+      g.fill();
+      // Faint crooked pale teeth line inside the wide grin
+      g.strokeStyle = "rgba(218, 232, 240, 0.78)";
+      g.lineWidth = u(0.014);
+      g.beginPath();
+      g.moveTo(cx - u(0.28), cy + u(0.14));
+      g.quadraticCurveTo(cx, cy + u(0.27), cx + u(0.28), cy + u(0.14));
+      g.stroke();
+      // Vertical tooth dividers
+      g.strokeStyle = "#040508";
+      g.lineWidth = u(0.008);
+      for (let i = -3; i <= 3; i++) {
+        const tx = cx + u(i * 0.07);
+        g.beginPath();
+        g.moveTo(tx, cy + u(0.14));
+        g.lineTo(tx, cy + u(0.25));
+        g.stroke();
+      }
       break;
   }
   const tex = new CanvasTexture(c);
