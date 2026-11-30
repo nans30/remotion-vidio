@@ -67,7 +67,9 @@ export type Expr =
   | "abuCold"
   | "doppel"
   | "paleHorror"
-  | "babyHorror";
+  | "babyHorror"
+  | "sleeping"
+  | "gauntHorror";
 
 const W = 2048;
 const H = Math.round((W * profile.L) / (2 * Math.PI * HEAD.r));
@@ -503,6 +505,82 @@ export const faceMaterial = (skin: string, expr: Expr) => {
         g.lineTo(tx, cy + u(0.25));
         g.stroke();
       }
+      break;
+    case "sleeping":
+      // Peaceful deep sleep: closed downward-curved eyelids, relaxed brows, slightly parted mouth
+      for (const s of [-1, 1]) {
+        g.beginPath();
+        g.arc(cx + u(s * ex), cy + u(ey - 0.02), u(0.085), 0.15 * Math.PI, 0.85 * Math.PI);
+        stroke(0.032);
+      }
+      brow(-1, 0.02, -0.01);
+      brow(1, 0.02, -0.01);
+      oval(0, 0.19, 0.055, 0.04, "#241917");
+      break;
+    case "gauntHorror":
+      // Gaunt skull-like horror face (Russian Sleep Experiment inspired): pale wrinkled ash skin, deep sunken eye sockets, hollow nasal cavity, wide lipless grimace exposing upper & lower jagged teeth!
+      g.fillStyle = "#b9bec2";
+      g.fillRect(0, 0, W, H);
+      // Forehead & cheek gaunt shading + dark wrinkles
+      {
+        const grad = g.createRadialGradient(cx, cy - u(0.05), u(0.15), cx, cy, u(0.75));
+        grad.addColorStop(0, "rgba(220, 224, 228, 0.25)");
+        grad.addColorStop(0.55, "rgba(45, 48, 54, 0.45)");
+        grad.addColorStop(1, "rgba(8, 10, 14, 0.92)");
+        g.fillStyle = grad;
+        g.fillRect(cx - u(0.75), cy - u(0.65), u(1.5), u(1.3));
+      }
+      // Forehead crease lines
+      g.strokeStyle = "rgba(28, 30, 36, 0.55)";
+      g.lineWidth = u(0.012);
+      for (const wy of [-0.34, -0.28, -0.23]) {
+        g.beginPath();
+        g.moveTo(cx - u(0.3), cy + u(wy));
+        g.quadraticCurveTo(cx, cy + u(wy - 0.025), cx + u(0.3), cy + u(wy));
+        g.stroke();
+      }
+      // Deep sunken cheek hollows
+      oval(-0.34, 0.08, 0.13, 0.21, "rgba(18, 20, 25, 0.62)");
+      oval(0.34, 0.08, 0.13, 0.21, "rgba(18, 20, 25, 0.62)");
+      // Deep bony sunken eye sockets + staring bloodshot/pale eyes inside
+      for (const s of [-1, 1]) {
+        oval(s * ex, ey, 0.145, 0.125, "rgba(12, 13, 17, 0.85)");
+        oval(s * ex, ey, 0.11, 0.095, "#050608");
+        // Sunken pale eyeball + tiny staring dark iris
+        oval(s * ex, ey, 0.058, 0.052, "#c8ccd0");
+        oval(s * ex, ey, 0.022, 0.022, "#06070a");
+        oval(s * ex - 0.01, ey - 0.01, 0.008, 0.008, "#ffffff");
+      }
+      // Skeletal sunken nasal shadow
+      oval(-0.032, 0.04, 0.025, 0.045, "rgba(12, 13, 16, 0.78)");
+      oval(0.032, 0.04, 0.025, 0.045, "rgba(12, 13, 16, 0.78)");
+      // Wide lipless skeletal grimace exposing upper & lower teeth!
+      g.fillStyle = "#080608";
+      g.beginPath();
+      g.moveTo(cx - u(0.3), cy + u(0.14));
+      g.quadraticCurveTo(cx, cy + u(0.09), cx + u(0.3), cy + u(0.14));
+      g.quadraticCurveTo(cx + u(0.24), cy + u(0.36), cx, cy + u(0.37));
+      g.quadraticCurveTo(cx - u(0.24), cy + u(0.36), cx - u(0.3), cy + u(0.14));
+      g.closePath();
+      g.fill();
+      // Upper & lower jagged pale teeth rows
+      for (let i = -4; i <= 4; i++) {
+        const tx = cx + u(i * 0.058);
+        const edgeFade = Math.abs(i) * 0.006;
+        // Upper tooth
+        g.fillStyle = i % 2 === 0 ? "#d9d6cc" : "#b8b4a8";
+        g.fillRect(tx - u(0.02), cy + u(0.14 + edgeFade), u(0.038), u(0.088 - edgeFade));
+        // Lower tooth
+        g.fillStyle = i % 2 === 0 ? "#c9c5ba" : "#a8a396";
+        g.fillRect(tx - u(0.019), cy + u(0.255), u(0.036), u(0.082 - edgeFade));
+      }
+      // Dark cracks between teeth & around jaw
+      g.strokeStyle = "#080608";
+      g.lineWidth = u(0.012);
+      g.beginPath();
+      g.moveTo(cx - u(0.28), cy + u(0.24));
+      g.quadraticCurveTo(cx, cy + u(0.265), cx + u(0.28), cy + u(0.24));
+      g.stroke();
       break;
   }
   const tex = new CanvasTexture(c);

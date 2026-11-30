@@ -16,6 +16,21 @@ import {
   TOTAL_FRAMES as BMR_FRAMES,
   WIDTH as BMR_WIDTH,
 } from "./videos/baby-monitor-robmotion/story";
+import { BodyguardUtangKasVideo } from "./videos/bodyguard-utang-kas/MainVideo";
+import {
+  FPS as BG_FPS,
+  HEIGHT as BG_HEIGHT,
+  TOTAL_FRAMES as BG_FRAMES,
+  WIDTH as BG_WIDTH,
+} from "./videos/bodyguard-utang-kas/story";
+import { LampuKamarMandiVideo } from "./videos/lampu-kamar-mandi/MainVideo";
+import { LampuKamarMandiThumbnail } from "./videos/lampu-kamar-mandi/Thumbnail";
+import {
+  FPS as KM_FPS,
+  HEIGHT as KM_HEIGHT,
+  TOTAL_FRAMES as KM_FRAMES,
+  WIDTH as KM_WIDTH,
+} from "./videos/lampu-kamar-mandi/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -67,6 +82,50 @@ export const RemotionRoot: React.FC = () => {
         width={540}
         height={960}
         defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="BodyguardUtangKasToxic"
+        component={BodyguardUtangKasVideo}
+        durationInFrames={BG_FRAMES}
+        fps={BG_FPS}
+        width={BG_WIDTH}
+        height={BG_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="BodyguardUtangKasPreview"
+        component={BodyguardUtangKasVideo}
+        durationInFrames={BG_FRAMES}
+        fps={BG_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="LampuKamarMandiCartoon3D"
+        component={LampuKamarMandiVideo}
+        durationInFrames={KM_FRAMES}
+        fps={KM_FPS}
+        width={KM_WIDTH}
+        height={KM_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="LampuKamarMandiPreview"
+        component={LampuKamarMandiVideo}
+        durationInFrames={KM_FRAMES}
+        fps={KM_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="LampuKamarMandiThumbnail"
+        component={LampuKamarMandiThumbnail}
+        durationInFrames={1}
+        fps={KM_FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );
