@@ -31,6 +31,20 @@ import {
   TOTAL_FRAMES as KM_FRAMES,
   WIDTH as KM_WIDTH,
 } from "./videos/lampu-kamar-mandi/story";
+import { StarbuckPromoVideo } from "./videos/starbuck-promo/MainVideo";
+import {
+  FPS as SB_FPS,
+  HEIGHT as SB_HEIGHT,
+  TOTAL_FRAMES as SB_FRAMES,
+  WIDTH as SB_WIDTH,
+} from "./videos/starbuck-promo/constants";
+import { StarbuckReanssShowreel } from "./videos/starbuck-promo/ReanssShowreel";
+import {
+  REANSS_FPS,
+  REANSS_HEIGHT,
+  REANSS_TOTAL_FRAMES,
+  REANSS_WIDTH,
+} from "./videos/starbuck-promo/ReanssScenes";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -126,6 +140,42 @@ export const RemotionRoot: React.FC = () => {
         fps={KM_FPS}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="StarbuckPromo"
+        component={StarbuckPromoVideo}
+        durationInFrames={SB_FRAMES}
+        fps={SB_FPS}
+        width={SB_WIDTH}
+        height={SB_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="StarbuckPromoPreview"
+        component={StarbuckPromoVideo}
+        durationInFrames={SB_FRAMES}
+        fps={SB_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="StarbuckReanssShowreel"
+        component={StarbuckReanssShowreel}
+        durationInFrames={REANSS_TOTAL_FRAMES}
+        fps={REANSS_FPS}
+        width={REANSS_WIDTH}
+        height={REANSS_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="StarbuckReanssPreview"
+        component={StarbuckReanssShowreel}
+        durationInFrames={REANSS_TOTAL_FRAMES}
+        fps={REANSS_FPS}
+        width={960}
+        height={540}
+        defaultProps={{ hasAudio: true }}
       />
     </>
   );
