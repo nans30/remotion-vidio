@@ -39,6 +39,22 @@ import {
   TOTAL_FRAMES as P3K_FRAMES,
   WIDTH as P3K_WIDTH,
 } from "./videos/kotak-p3k/story";
+import { TetesanGagangPintuVideo } from "./videos/tetesan-gagang-pintu/MainVideo";
+import { TetesanGagangPintuThumbnail } from "./videos/tetesan-gagang-pintu/Thumbnail";
+import {
+  FPS as GP_FPS,
+  HEIGHT as GP_HEIGHT,
+  TOTAL_FRAMES as GP_FRAMES,
+  WIDTH as GP_WIDTH,
+} from "./videos/tetesan-gagang-pintu/story";
+import { KentonganDesaVideo } from "./videos/kentongan-desa/MainVideo";
+import { KentonganDesaThumbnail } from "./videos/kentongan-desa/Thumbnail";
+import {
+  FPS as KD_FPS,
+  HEIGHT as KD_HEIGHT,
+  TOTAL_FRAMES as KD_FRAMES,
+  WIDTH as KD_WIDTH,
+} from "./videos/kentongan-desa/story";
 import { StarbuckPromoVideo } from "./videos/starbuck-promo/MainVideo";
 import {
   FPS as SB_FPS,
@@ -158,6 +174,58 @@ export const RemotionRoot: React.FC = () => {
         width={540}
         height={960}
         defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="TetesanGagangPintuRobMotion"
+        component={TetesanGagangPintuVideo}
+        durationInFrames={GP_FRAMES}
+        fps={GP_FPS}
+        width={GP_WIDTH}
+        height={GP_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="TetesanGagangPintuPreview"
+        component={TetesanGagangPintuVideo}
+        durationInFrames={GP_FRAMES}
+        fps={GP_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="TetesanGagangPintuThumbnail"
+        component={TetesanGagangPintuThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KentonganDesaRobMotion"
+        component={KentonganDesaVideo}
+        durationInFrames={KD_FRAMES}
+        fps={KD_FPS}
+        width={KD_WIDTH}
+        height={KD_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KentonganDesaPreview"
+        component={KentonganDesaVideo}
+        durationInFrames={KD_FRAMES}
+        fps={KD_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KentonganDesaThumbnail"
+        component={KentonganDesaThumbnail}
+        durationInFrames={1}
+        fps={KD_FPS}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="KotakP3KThumbnail"
