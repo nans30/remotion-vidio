@@ -1,5 +1,25 @@
 node_modules/
 out/
+.tmp-*
+
+# Video & Audio assets (kept local, excluded from GitHub repo)
 *.mp4
 *.webm
-.tmp-*
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.flac
+public/audio/
+public/starbuck/
+public/bgm.mp3
+public/vo.mp3
+
+# Heavy local TTS/AI model weights
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+local-horror-tts/models/

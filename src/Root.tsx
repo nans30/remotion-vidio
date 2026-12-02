@@ -31,6 +31,14 @@ import {
   TOTAL_FRAMES as KM_FRAMES,
   WIDTH as KM_WIDTH,
 } from "./videos/lampu-kamar-mandi/story";
+import { KotakP3KVideo } from "./videos/kotak-p3k/MainVideo";
+import { KotakP3KThumbnail } from "./videos/kotak-p3k/Thumbnail";
+import {
+  FPS as P3K_FPS,
+  HEIGHT as P3K_HEIGHT,
+  TOTAL_FRAMES as P3K_FRAMES,
+  WIDTH as P3K_WIDTH,
+} from "./videos/kotak-p3k/story";
 import { StarbuckPromoVideo } from "./videos/starbuck-promo/MainVideo";
 import {
   FPS as SB_FPS,
@@ -132,6 +140,32 @@ export const RemotionRoot: React.FC = () => {
         width={540}
         height={960}
         defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KotakP3KRobMotion"
+        component={KotakP3KVideo}
+        durationInFrames={P3K_FRAMES}
+        fps={P3K_FPS}
+        width={P3K_WIDTH}
+        height={P3K_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KotakP3KPreview"
+        component={KotakP3KVideo}
+        durationInFrames={P3K_FRAMES}
+        fps={P3K_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KotakP3KThumbnail"
+        component={KotakP3KThumbnail}
+        durationInFrames={1}
+        fps={P3K_FPS}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="LampuKamarMandiThumbnail"

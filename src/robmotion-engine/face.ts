@@ -69,7 +69,8 @@ export type Expr =
   | "paleHorror"
   | "babyHorror"
   | "sleeping"
-  | "gauntHorror";
+  | "gauntHorror"
+  | "scpHorror";
 
 const W = 2048;
 const H = Math.round((W * profile.L) / (2 * Math.PI * HEAD.r));
@@ -581,6 +582,152 @@ export const faceMaterial = (skin: string, expr: Expr) => {
       g.moveTo(cx - u(0.28), cy + u(0.24));
       g.quadraticCurveTo(cx, cy + u(0.265), cx + u(0.28), cy + u(0.24));
       g.stroke();
+      break;
+    case "scpHorror":
+      // SCP-096 / SCP-087-B inspired uncanny nightmare face:
+      // organic soft-shaded desiccated corpse skin, deep bruised sunken eye voids, bleeding black ichor streaks,
+      // skeletal nasal slits, and an unhinged ragged gaping vertical jaw with irregular crooked teeth!
+      g.fillStyle = "#b8bec4";
+      g.fillRect(0, 0, W, H);
+      // Organic mottled corpse-skin vignette & forehead dread
+      {
+        const grad = g.createRadialGradient(cx, cy - u(0.06), u(0.12), cx, cy + u(0.02), u(0.76));
+        grad.addColorStop(0, "rgba(224, 228, 232, 0.28)");
+        grad.addColorStop(0.50, "rgba(42, 46, 54, 0.45)");
+        grad.addColorStop(1, "rgba(4, 5, 8, 0.96)");
+        g.fillStyle = grad;
+        g.fillRect(cx - u(0.8), cy - u(0.7), u(1.6), u(1.4));
+      }
+      // Soft organic gaunt cheek hollows & brow ridge shadow (blurred, NO hard oval edges!)
+      g.save();
+      g.filter = `blur(${Math.round(u(0.055))}px)`;
+      oval(-0.34, 0.12, 0.14, 0.26, "rgba(10, 12, 16, 0.78)");
+      oval(0.34, 0.12, 0.14, 0.26, "rgba(10, 12, 16, 0.78)");
+      oval(0, -0.34, 0.44, 0.14, "rgba(8, 10, 14, 0.62)");
+      // Deep bruised sunken orbital cavities
+      oval(-ex, ey + 0.01, 0.16, 0.16, "rgba(4, 5, 8, 0.92)");
+      oval(ex, ey + 0.01, 0.16, 0.15, "rgba(4, 5, 8, 0.92)");
+      // Black ichor / tear streaks bleeding down from eye voids
+      for (const s of [-1, 1]) {
+        g.fillStyle = "rgba(6, 7, 10, 0.85)";
+        g.beginPath();
+        g.moveTo(cx + u(s * ex - 0.055), cy + u(ey + 0.06));
+        g.lineTo(cx + u(s * ex + 0.045), cy + u(ey + 0.06));
+        g.lineTo(cx + u(s * ex + 0.01), cy + u(0.30));
+        g.lineTo(cx + u(s * ex - 0.03), cy + u(0.33));
+        g.closePath();
+        g.fill();
+      }
+      g.restore();
+
+      // Subtle organic veins on forehead & temples
+      g.save();
+      g.filter = `blur(${Math.round(u(0.008))}px)`;
+      g.strokeStyle = "rgba(24, 18, 28, 0.36)";
+      g.lineWidth = u(0.007);
+      const veins: [number, number, number, number, number, number][] = [
+        [-0.36, -0.34, -0.27, -0.25, -0.20, -0.18],
+        [-0.27, -0.25, -0.33, -0.17, -0.38, -0.10],
+        [0.35, -0.32, 0.26, -0.23, 0.19, -0.17],
+        [0.26, -0.23, 0.33, -0.15, 0.40, -0.06],
+      ];
+      for (const [x1, y1, mx, my, x2, y2] of veins) {
+        g.beginPath();
+        g.moveTo(cx + u(x1), cy + u(y1));
+        g.quadraticCurveTo(cx + u(mx), cy + u(my), cx + u(x2), cy + u(y2));
+        g.stroke();
+      }
+      g.restore();
+
+      // Pitch-black abyssal eye voids (soft inner edge) + tiny unblinking dead pinpoint pupils
+      for (const s of [-1, 1]) {
+        g.save();
+        g.filter = `blur(${Math.round(u(0.018))}px)`;
+        oval(s * ex, ey, 0.105, s === -1 ? 0.118 : 0.104, "#010102");
+        g.restore();
+        // Tiny dead pale pinpoint staring straight at viewer
+        oval(s * ex + (s === -1 ? 0.008 : -0.006), ey - 0.004, 0.013, 0.013, "#e8f6ff");
+        oval(s * ex + (s === -1 ? 0.008 : -0.006), ey - 0.004, 0.006, 0.006, "#ffffff");
+      }
+
+      // Hollow skeletal nasal slits (soft blurred shadow + crisp inner void)
+      g.save();
+      g.filter = `blur(${Math.round(u(0.008))}px)`;
+      g.fillStyle = "#08090c";
+      g.beginPath();
+      g.moveTo(cx - u(0.01), cy + u(0.015));
+      g.lineTo(cx - u(0.042), cy + u(0.075));
+      g.lineTo(cx - u(0.008), cy + u(0.068));
+      g.closePath();
+      g.fill();
+      g.beginPath();
+      g.moveTo(cx + u(0.01), cy + u(0.015));
+      g.lineTo(cx + u(0.042), cy + u(0.075));
+      g.lineTo(cx + u(0.008), cy + u(0.068));
+      g.closePath();
+      g.fill();
+      g.restore();
+
+      // Unhinged elongated SCP-096-style organic gaping vertical jaw chasm!
+      // Soft shadow rim pulling down from cheekbones into the stretched mouth
+      g.save();
+      g.filter = `blur(${Math.round(u(0.025))}px)`;
+      g.fillStyle = "rgba(18, 6, 9, 0.85)";
+      g.beginPath();
+      g.moveTo(cx - u(0.24), cy + u(0.14));
+      g.quadraticCurveTo(cx, cy + u(0.08), cx + u(0.24), cy + u(0.14));
+      g.bezierCurveTo(cx + u(0.27), cy + u(0.32), cx + u(0.17), cy + u(0.51), cx, cy + u(0.53));
+      g.bezierCurveTo(cx - u(0.17), cy + u(0.51), cx - u(0.27), cy + u(0.32), cx - u(0.24), cy + u(0.14));
+      g.closePath();
+      g.fill();
+      g.restore();
+
+      // Deep pitch-black gaping mouth void (organic arched top lip, stretched jagged chasm)
+      g.fillStyle = "#020203";
+      g.beginPath();
+      g.moveTo(cx - u(0.21), cy + u(0.16));
+      g.bezierCurveTo(cx - u(0.10), cy + u(0.10), cx + u(0.10), cy + u(0.10), cx + u(0.21), cy + u(0.16));
+      g.bezierCurveTo(cx + u(0.23), cy + u(0.33), cx + u(0.14), cy + u(0.48), cx, cy + u(0.50));
+      g.bezierCurveTo(cx - u(0.14), cy + u(0.48), cx - u(0.23), cy + u(0.33), cx - u(0.21), cy + u(0.16));
+      g.closePath();
+      g.fill();
+
+      // Irregular crooked decaying upper & lower teeth receding into dark gums
+      const upperTeeth = [-0.155, -0.115, -0.075, -0.032, 0.012, 0.055, 0.098, 0.142];
+      upperTeeth.forEach((tx, idx) => {
+        const len = 0.052 + ((idx * 17) % 4) * 0.016;
+        const w = 0.014 + (idx % 2) * 0.004;
+        const archY = 0.12 + Math.pow(tx * 2.2, 2) * 0.16;
+        g.fillStyle = idx % 3 === 0 ? "#8d877a" : "#bdb7a8";
+        g.beginPath();
+        g.moveTo(cx + u(tx - w), cy + u(archY));
+        g.lineTo(cx + u(tx + w), cy + u(archY));
+        g.lineTo(cx + u(tx + (idx % 2 === 0 ? 0.004 : -0.004)), cy + u(archY + len));
+        g.closePath();
+        g.fill();
+      });
+      const lowerTeeth = [-0.12, -0.08, -0.038, 0.004, 0.046, 0.088, 0.125];
+      lowerTeeth.forEach((tx, idx) => {
+        const len = 0.048 + ((idx * 13) % 3) * 0.015;
+        const w = 0.013 + (idx % 2) * 0.004;
+        const baseY = 0.48 - Math.pow(tx * 2.4, 2) * 0.35;
+        g.fillStyle = idx % 2 === 0 ? "#868074" : "#b0aa9c";
+        g.beginPath();
+        g.moveTo(cx + u(tx - w), cy + u(baseY));
+        g.lineTo(cx + u(tx + w), cy + u(baseY));
+        g.lineTo(cx + u(tx), cy + u(baseY - len));
+        g.closePath();
+        g.fill();
+      });
+      // Faint translucent saliva strands stretching across the gaping jaw
+      g.strokeStyle = "rgba(180, 192, 200, 0.22)";
+      g.lineWidth = u(0.005);
+      for (const sx of [-0.09, 0.06, 0.11]) {
+        g.beginPath();
+        g.moveTo(cx + u(sx), cy + u(0.16));
+        g.quadraticCurveTo(cx + u(sx * 0.85), cy + u(0.31), cx + u(sx * 0.9), cy + u(0.43));
+        g.stroke();
+      }
       break;
   }
   const tex = new CanvasTexture(c);
