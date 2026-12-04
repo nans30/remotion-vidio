@@ -55,6 +55,14 @@ import {
   TOTAL_FRAMES as KD_FRAMES,
   WIDTH as KD_WIDTH,
 } from "./videos/kentongan-desa/story";
+import { KuraKuraAwanVideo } from "./videos/kura-kura-awan/MainVideo";
+import { KuraKuraAwanThumbnail } from "./videos/kura-kura-awan/Thumbnail";
+import {
+  FPS as KKA_FPS,
+  HEIGHT as KKA_HEIGHT,
+  TOTAL_FRAMES as KKA_FRAMES,
+  WIDTH as KKA_WIDTH,
+} from "./videos/kura-kura-awan/story";
 import { StarbuckPromoVideo } from "./videos/starbuck-promo/MainVideo";
 import {
   FPS as SB_FPS,
@@ -224,6 +232,32 @@ export const RemotionRoot: React.FC = () => {
         component={KentonganDesaThumbnail}
         durationInFrames={1}
         fps={KD_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KuraKuraAwanRobMotion"
+        component={KuraKuraAwanVideo}
+        durationInFrames={KKA_FRAMES}
+        fps={KKA_FPS}
+        width={KKA_WIDTH}
+        height={KKA_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KuraKuraAwanPreview"
+        component={KuraKuraAwanVideo}
+        durationInFrames={KKA_FRAMES}
+        fps={KKA_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KuraKuraAwanThumbnail"
+        component={KuraKuraAwanThumbnail}
+        durationInFrames={1}
+        fps={KKA_FPS}
         width={1080}
         height={1920}
       />
