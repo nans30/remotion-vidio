@@ -1,0 +1,12 @@
+[serious, low] Di kota gue, ada raksasa yang cuma bergerak... kalau lonceng menara berhenti berbunyi.
+[calm, narrative] Setiap jam, lonceng itu berdentang. Itu aturan kota kami. Selama lonceng bunyi, raksasa itu diam. Siang hari dia membeku, jadi bukit besar di ujung desa. Anak-anak bahkan main perosotan di punggungnya.
+[quiet, uneasy] Tapi malam ini... lonceng tiba-tiba berhenti. Gue keluar rumah, dan bukitnya... hilang.
+[tense, suspicious] Yang ada cuma jejak kaki raksasa, sedalam kolam, menuju desa. Dan jejaknya... masih basah.
+[urgent, scared] Gue lari ke menara. Tanah bergetar. Satu langkah... dua langkah. Gue manjat tangga, napas hampir habis.
+[panicked, breathless] Di atas, tali lonceng putus! Tinggal sepuluh detik sebelum dia sampai! Gue pegang lonceng itu pakai dua tangan, dan gue pukul sekeras-kerasnya!
+[loud, relieved] DENTANG!
+[whispering, terrified] Langkahnya berhenti... tepat di depan menara. Wajahnya sebesar rumah, menatap gue lewat jendela. Lalu pelan-pelan... dia kembali membeku.
+[tired, quiet] Gue turun, lega. Tapi kakek penjaga menara bilang... dia udah meninggal sepuluh tahun lalu.
+[trembling, whispering] Lalu siapa... yang bunyiin lonceng itu setiap jam?
+[cold, eerie] Coba lo putar ulang dari awal... bukit itu... ada yang berkedip.
+[low, ominous] Pastikan lo udah subscribe Ronsquarter... sebelum tidur malam ini.

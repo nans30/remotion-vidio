@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Composition } from "remotion";
 import { MainVideo } from "./scenes/MainVideo";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./story";
@@ -63,6 +63,16 @@ import {
   TOTAL_FRAMES as KKA_FRAMES,
   WIDTH as KKA_WIDTH,
 } from "./videos/kura-kura-awan/story";
+import { KolongKasurVideo } from "./videos/kolong-kasur/MainVideo";
+import { KolongKasurThumbnail } from "./videos/kolong-kasur/Thumbnail";
+import {
+  FPS as KKS_FPS,
+  HEIGHT as KKS_HEIGHT,
+  TOTAL_FRAMES as KKS_FRAMES,
+  WIDTH as KKS_WIDTH,
+} from "./videos/kolong-kasur/story";
+import { GiantBellVideo } from "./videos/giant-bell/MainVideo";
+import { TOTAL_FRAMES as GB_FRAMES, FPS as GB_FPS } from "./videos/giant-bell/story";
 import { StarbuckPromoVideo } from "./videos/starbuck-promo/MainVideo";
 import {
   FPS as SB_FPS,
@@ -262,6 +272,32 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
+        id="KolongKasurRobMotion"
+        component={KolongKasurVideo}
+        durationInFrames={KKS_FRAMES}
+        fps={KKS_FPS}
+        width={KKS_WIDTH}
+        height={KKS_HEIGHT}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KolongKasurPreview"
+        component={KolongKasurVideo}
+        durationInFrames={KKS_FRAMES}
+        fps={KKS_FPS}
+        width={540}
+        height={960}
+        defaultProps={{ hasAudio: true }}
+      />
+      <Composition
+        id="KolongKasurThumbnail"
+        component={KolongKasurThumbnail}
+        durationInFrames={1}
+        fps={KKS_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
         id="KotakP3KThumbnail"
         component={KotakP3KThumbnail}
         durationInFrames={1}
@@ -313,6 +349,8 @@ export const RemotionRoot: React.FC = () => {
         height={540}
         defaultProps={{ hasAudio: true }}
       />
+      <Composition id="GiantBellPreview" component={GiantBellVideo} durationInFrames={GB_FRAMES} fps={GB_FPS} width={540} height={960} defaultProps={{ hasAudio: true }} />
+      <Composition id="GiantBellFinal" component={GiantBellVideo} durationInFrames={GB_FRAMES} fps={GB_FPS} width={1080} height={1920} defaultProps={{ hasAudio: true }} />
     </>
   );
 };
